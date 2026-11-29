@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Amigo Secreto 🎄</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <header class="top">
+    <h1>🎄 Amigo Secreto</h1>
+    <button id="logout" class="link-btn" hidden>Salir</button>
+  </header>
+
+  <main>
+    <section data-view="loading" class="card center">
+      <p class="big">Cargando… 🎁</p>
+    </section>
+
+    <!-- Paso 1: clave del grupo -->
+    <section data-view="key" class="card" hidden>
+      <p class="step">Paso 1 de 3</p>
+      <h2>¡Bienvenido! 🎅</h2>
+      <p>Escribe la <strong>clave</strong> que te mandaron por WhatsApp.</p>
+      <form id="key-form" autocomplete="off">
+        <label for="pass">Clave</label>
+        <input id="pass" type="text" required autocapitalize="none" autocorrect="off" spellcheck="false" />
+        <p id="key-error" class="error" role="alert"></p>
+        <button type="submit" class="btn">Continuar →</button>
+      </form>
+    </section>
+
+    <!-- Paso 2: ¿quién eres? -->
+    <section data-view="who" class="card" hidden>
+      <p class="step">Paso 2 de 3</p>
+      <h2>¿Quién eres tú?</h2>
+      <p>Toca <strong>tu</strong> nombre.</p>
+      <div id="who-list" class="names"></div>
+    </section>
+
+    <!-- Paso 3: PIN -->
+    <section data-view="pin" class="card" hidden>
+      <p class="step">Paso 3 de 3</p>
+      <h2>Hola, <span id="pin-name"></span> 👋</h2>
+      <p>Escribe tu <strong>PIN</strong> (tu número secreto).</p>
+      <form id="pin-form" autocomplete="off">
+        <label for="pin">PIN</label>
+        <input id="pin" class="pin-input" type="text" inputmode="numeric" pattern="\d{4,6}" maxlength="6"
+               required autocomplete="off" title="Solo números, de 4 a 6" />
+        <p id="pin-error" class="error" role="alert"></p>
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+      <button id="not-me" class="btn-secondary">← Ese no es mi nombre</button>
+    </section>
+
+    <!-- Elegir amigo secreto -->
+    <section data-view="pick" class="card" hidden>
+      <h2>¿A quién te tocó en el sorteo? 🎁</h2>
+      <p>Toca el nombre de la persona que te salió.</p>
+      <div id="pick-list" class="names"></div>
+      <p class="hint">🔒 Lo que elijas solo se guarda en tu teléfono.</p>
+      <button class="btn-secondary" data-go="mine">📝 Ver lo que yo pedí</button>
+    </section>
+
+    <!-- Lista del amigo secreto -->
+    <section data-view="friend" class="card" hidden>
+      <p class="step">Tu amigo secreto es</p>
+      <h2 id="friend-name" class="friend-name"></h2>
+      <p id="friend-intro">Esto es lo que le gustaría recibir:</p>
+      <div id="friend-list"></div>
+      <div class="actions">
+        <button id="change-friend" class="btn-secondary">← Me equivoqué de persona</button>
+        <button class="btn-secondary" data-go="mine">📝 Ver lo que yo pedí</button>
+      </div>
+    </section>
+
+    <!-- Mi propia lista -->
+    <section data-view="mine" class="card" hidden>
+      <h2>Lo que tú pediste 📝</h2>
+      <p id="mine-saved" class="success" role="status" hidden>
+        ✅ ¡Listo, se guardó! Tu amigo secreto lo verá en unos minutos.
+      </p>
+      <p id="mine-hint" class="hint">Si quieres cambiar algo, avísale a quien organiza.</p>
+      <div id="my-list"></div>
+      <div class="actions">
+        <button id="edit-btn" class="btn btn-gold" hidden>✏️ Agregar o cambiar mis deseos</button>
+        <button id="back-home" class="btn">← Volver</button>
+      </div>
+    </section>
+
+    <!-- Editar mi lista -->
+    <section data-view="edit" class="card" hidden>
+      <h2>Tu lista de deseos ✏️</h2>
+      <p>Escribe <strong>un deseo por línea</strong>. Si tienes el enlace de dónde comprarlo, pégalo en la misma línea.</p>
+      <form id="edit-form">
+        <label for="wishes-text">Mis deseos</label>
+        <textarea id="wishes-text" rows="7"
+                  placeholder="Bufanda azul&#10;Libro de cocina&#10;Perfume https://..."></textarea>
+        <p id="edit-error" class="error" role="alert"></p>
+        <button type="submit" class="btn">💾 Guardar mi lista</button>
+      </form>
+      <button id="edit-cancel" class="btn-secondary">Cancelar</button>
+      <p class="hint fallback">
+        <a id="edit-fallback" target="_blank" rel="noopener noreferrer">¿No se guarda? Ábrelo en el formulario de Google</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>¿Necesitas ayuda? Pregúntale a quien te mandó el enlace. ✨</footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

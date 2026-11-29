@@ -1,0 +1,4 @@
+# Datos reales SIN cifrar: nunca subirlos
+wishlists.json
+node_modules/
+.vercel

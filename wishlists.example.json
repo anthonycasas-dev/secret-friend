@@ -1,0 +1,36 @@
+{
+  "sheetCsv": "",
+  "form": null,
+  "participants": [
+    {
+      "name": "Ana",
+      "pin": "1111",
+      "wishes": [
+        { "item": "Taza térmica", "note": "Color verde o negro", "link": "https://example.com/taza" },
+        { "item": "Libro de cocina italiana" },
+        "Calcetines navideños"
+      ]
+    },
+    {
+      "name": "Luis",
+      "pin": "2222",
+      "wishes": [
+        { "item": "Audífonos inalámbricos", "note": "Presupuesto hasta $30" },
+        { "item": "Juego de mesa", "note": "Algo para jugar en familia" }
+      ]
+    },
+    {
+      "name": "María José",
+      "pin": "3333",
+      "wishes": [
+        { "item": "Planta pequeña para escritorio" },
+        { "item": "Agenda 2027", "link": "https://example.com/agenda" }
+      ]
+    },
+    {
+      "name": "Carlos",
+      "pin": "4444",
+      "wishes": []
+    }
+  ]
+}

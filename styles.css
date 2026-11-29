@@ -1,0 +1,268 @@
+/* Pensado para personas mayores: letra grande, alto contraste, botones grandes. */
+:root {
+  --red: #c62828;
+  --red-dark: #8e1b1b;
+  --green: #1b5e20;
+  --gold: #f9c74f;
+  --bg: #0f2b1d;
+  --card: #fffdf8;
+  --text: #1f1f1f;
+  --muted: #4a4a4a;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 112.5%; } /* 18px de base */
+@media (min-width: 600px) { html { font-size: 118.75%; } } /* 19px */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg) radial-gradient(circle at 50% -10%, #23573b, var(--bg) 60%) fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+}
+.top h1 {
+  color: #fff;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 .9rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  border-top: 8px solid var(--red);
+}
+.card > p { margin: .4rem 0 1rem; font-size: 1.05rem; }
+.center { text-align: center; }
+.big { font-size: 1.4rem; font-weight: 700; }
+
+h2 { margin: 0 0 .4rem; color: var(--red-dark); font-size: 1.6rem; line-height: 1.25; }
+
+.step {
+  display: inline-block;
+  margin: 0 0 .6rem !important;
+  padding: .2rem .8rem;
+  border-radius: 999px;
+  background: #eef5ee;
+  color: var(--green);
+  font-weight: 700;
+  font-size: .95rem !important;
+}
+
+.hint { color: var(--muted); font-size: 1rem; }
+
+/* Formularios */
+form { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
+label { font-weight: 700; font-size: 1.1rem; }
+
+textarea { resize: vertical; line-height: 1.6; }
+.success {
+  background: #e8f5e9;
+  color: var(--green);
+  border: 2px solid #a5d6a7;
+  border-radius: 12px;
+  padding: .8rem 1rem;
+  font-weight: 700;
+}
+.fallback { text-align: center; margin-top: 1.25rem; }
+.fallback a { color: var(--muted); }
+
+input, textarea {
+  font: inherit;
+  font-size: 1.3rem;
+  padding: .9rem 1rem;
+  min-height: 3.6rem;
+  border: 3px solid #cfc8b8;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(27, 94, 32, .2); }
+.pin-input { font-size: 2rem; letter-spacing: .5em; text-align: center; font-weight: 700; }
+
+.btn, .btn-secondary {
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  min-height: 3.6rem;
+  padding: .8rem 1rem;
+  border-radius: 14px;
+  cursor: pointer;
+  width: 100%;
+  transition: background .2s, transform .1s;
+}
+.btn { color: #fff; background: var(--red); border: 0; }
+a.btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+.btn-gold { background: var(--gold); color: #3a2a00; }
+.btn-gold:hover { background: #f4b731; }
+.btn:hover { background: var(--red-dark); }
+.btn:disabled { opacity: .7; cursor: wait; }
+.btn-secondary { margin-top: 1rem; color: var(--green); background: #fff; border: 3px solid var(--green); }
+.btn-secondary:hover { background: #eef5ee; }
+.btn:active, .btn-secondary:active, .name-btn:active { transform: scale(.98); }
+
+.actions { display: flex; flex-direction: column; margin-top: .5rem; }
+.actions .btn { margin-top: 1.25rem; }
+
+.link-btn {
+  font: inherit;
+  font-size: 1rem;
+  background: none;
+  border: 2px solid rgba(255, 255, 255, .6);
+  color: #fff;
+  border-radius: 999px;
+  padding: .45rem 1.1rem;
+  cursor: pointer;
+}
+
+.error { color: var(--red); margin: 0; min-height: 1.5em; font-weight: 700; font-size: 1.05rem; }
+
+/* Botones con nombres */
+.names { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+@media (min-width: 480px) { .names { grid-template-columns: 1fr 1fr; } }
+
+.name-btn {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--text);
+  background: #fff;
+  border: 3px solid #e2ddd2;
+  border-radius: 16px;
+  padding: .7rem 1rem;
+  min-height: 4.2rem;
+  cursor: pointer;
+}
+.name-btn:hover, .name-btn:focus-visible { border-color: var(--green); background: #f6faf6; outline: none; }
+.avatar {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+/* Lista de deseos */
+.friend-name { font-size: 2rem; color: var(--green); }
+
+.wishes { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .9rem; }
+.wish {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.1rem;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #eee6d6;
+}
+.wish .num {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.wish-body { min-width: 0; flex: 1; }
+.wish h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+.wish p { margin: .3rem 0 0; color: var(--muted); font-size: 1.05rem; }
+.wish-link {
+  display: inline-block;
+  margin-top: .7rem;
+  padding: .6rem 1rem;
+  border-radius: 12px;
+  background: #fdecea;
+  color: var(--red-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Lista vacía: arañita */
+.empty { text-align: center; padding: .5rem 0; color: var(--muted); }
+.empty p { margin: .3rem 0; font-size: 1.1rem; }
+.empty-title { font-weight: 700; font-size: 1.35rem !important; color: var(--text); }
+
+.spider { display: block; margin: 0 auto; overflow: visible; }
+.spider .dangle {
+  transform-box: view-box;
+  transform-origin: 70px 0;
+  animation: dangle 3.2s ease-in-out infinite;
+}
+.spider .legs path {
+  transform-box: fill-box;
+  transform-origin: right center; /* punto donde la pata toca el cuerpo */
+  animation: wiggle .8s ease-in-out infinite alternate;
+}
+.spider .legs path:nth-child(even) { animation-direction: alternate-reverse; }
+.spider .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+
+@keyframes dangle {
+  0%, 100% { transform: translateY(-6px) rotate(-7deg); }
+  50% { transform: translateY(8px) rotate(7deg); }
+}
+@keyframes wiggle { to { transform: rotate(6deg); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+
+footer { text-align: center; padding: 1.25rem 1rem; color: rgba(255, 255, 255, .85); font-size: 1rem; }
+
+/* Nieve suave */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+    radial-gradient(3px 3px at 150px 60px, rgba(255,255,255,.8), transparent),
+    radial-gradient(2px 2px at 200px 180px, #fff, transparent),
+    radial-gradient(3px 3px at 260px 90px, rgba(255,255,255,.7), transparent);
+  background-size: 300px 220px;
+  animation: snow 18s linear infinite;
+  opacity: .45;
+}
+@keyframes snow { to { background-position: 0 220px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .snow, .spider .dangle, .spider .legs path, .spider .eyes { animation: none; }
+}
